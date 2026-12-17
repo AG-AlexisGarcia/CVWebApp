@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <main>
+        <section th:fragment="loginForm">
+            <h1>Login</h1>
+            <form method="post" th:object="${LogAlumno}" th:action="@{/login}">
+                <label for="username">Nombre de usuario:</label>
+                <input th:field="*{username}" th:type="*{text}" required>
+                <label for="password">Contraseña:</label>
+                <input th:field="*{password}" th:type="*{password}" required>
+                <button type="submit">Iniciar sesión</button>
+            </form>
+            <!--boton falso, un solo enlace para registrarse que solo manda a la pagina de registro-->
+            <p>No tienes una cuenta? <a href="/register">Regístrate aquí</a></p>
+        </section>
+    </main>
+</body>
+</html>
