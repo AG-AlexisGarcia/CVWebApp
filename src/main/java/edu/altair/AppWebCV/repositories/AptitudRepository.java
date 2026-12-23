@@ -6,6 +6,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import edu.altair.AppWebCV.entities.Aptitud;
 
+/**
+ * Repositorio para la gestión de entidades Aptitud.
+ * AptitudRepository
+ */
 public interface AptitudRepository extends JpaRepository<Aptitud, Long>{
 
    List<Aptitud> findByAlumnoId(Long alumnoId);

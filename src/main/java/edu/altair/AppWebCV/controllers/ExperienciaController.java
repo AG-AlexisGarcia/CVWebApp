@@ -13,7 +13,10 @@ import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.entities.Experiencia;
 import edu.altair.AppWebCV.services.ExperienciaService;
 import jakarta.servlet.http.HttpSession;
-
+/**
+ * Controlador para gestionar las experiencias laborales de los alumnos.
+ * ExperienciaController
+ */
 @Controller
 public class ExperienciaController {
 
@@ -57,6 +60,6 @@ public class ExperienciaController {
         return "redirect:/experiencia";
     }
 
-    
+
 
 }

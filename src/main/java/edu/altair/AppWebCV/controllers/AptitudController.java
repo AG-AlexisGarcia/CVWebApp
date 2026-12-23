@@ -17,7 +17,10 @@ import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.entities.Aptitud;
 import edu.altair.AppWebCV.services.AptitudService;
 import jakarta.servlet.http.HttpSession;
-
+/**
+ * Controlador para gestionar las aptitudes de los alumnos.
+ * AptitudController
+ */
 @Controller
 public class AptitudController {
 

@@ -14,7 +14,10 @@ import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.entities.Formacion;
 import edu.altair.AppWebCV.services.FormacionService;
 import jakarta.servlet.http.HttpSession;
-
+/**
+ * Controlador para gestionar las formaciones de los alumnos.
+ * FormacionController
+ */
 @Controller
 public class FormacionController {
 

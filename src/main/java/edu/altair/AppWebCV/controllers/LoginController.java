@@ -10,6 +10,11 @@ import edu.altair.AppWebCV.dtos.LoginDto;
 import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.services.LoginService;
 import jakarta.servlet.http.HttpSession;
+
+/**
+ * Controlador para gestionar el inicio de sesión de los alumnos.
+ * LoginController
+ */
 @Controller
 public class LoginController {
 

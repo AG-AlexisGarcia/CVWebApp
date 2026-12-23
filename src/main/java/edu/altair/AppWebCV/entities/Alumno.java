@@ -4,7 +4,10 @@ import java.time.LocalDate;
 
 import jakarta.persistence.*;
 
-
+/**
+ * Entidad que representa un alumno en el sistema.
+ * Alumno
+ */
 @Entity
 @Table(name = "alumnos")
 public class Alumno {

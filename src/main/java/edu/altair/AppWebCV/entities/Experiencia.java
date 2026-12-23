@@ -5,7 +5,10 @@ import java.time.LocalDate;
 import jakarta.persistence.*;
 
 
-
+/**
+ * Entidad que representa una experiencia laboral en el sistema.
+ * Experiencia
+ */
 @Entity
 @Table(name = "experiencias")
 public class Experiencia {

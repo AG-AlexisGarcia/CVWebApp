@@ -8,7 +8,10 @@ import edu.altair.AppWebCV.dtos.CurriculumDto;
 import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.services.CurriculumService;
 import jakarta.servlet.http.HttpSession;
-
+/**
+ * Controlador para gestionar el currículum de los alumnos.
+ * CurriculumController
+ */
 @Controller
 public class CurriculumController {
 

@@ -5,7 +5,10 @@ import java.time.LocalDate;
 import jakarta.persistence.*;
 
 
-
+/**
+ * Entidad que representa una formación en el sistema.
+ * Formacion
+ */
 @Entity
 @Table(name = "formaciones")
 public class Formacion {

@@ -11,6 +11,10 @@ import edu.altair.AppWebCV.entities.Alumno;
 import edu.altair.AppWebCV.services.PerfilService;
 import jakarta.servlet.http.HttpSession;
 
+/**
+ * Controlador para gestionar el perfil de los alumnos.
+ * PerfilController
+ */
 @Controller
 public class PerfilController {
 

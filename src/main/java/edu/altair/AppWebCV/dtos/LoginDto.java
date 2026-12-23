@@ -1,5 +1,9 @@
 package edu.altair.AppWebCV.dtos;
 
+/**
+ * Record que representa los datos de inicio de sesión.
+ * LoginDto
+ */
 public class LoginDto {  
     
     private String email;

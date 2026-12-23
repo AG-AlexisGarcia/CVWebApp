@@ -4,7 +4,10 @@ package edu.altair.AppWebCV.entities;
 import jakarta.persistence.*;
 
 
-
+/**
+ * Entidad que representa una aptitud en el sistema.
+ * Aptitud
+ */
 @Entity
 @Table(name = "aptitudes")
 public class Aptitud {
