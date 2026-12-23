@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a th:href="@{/perfil}">Perfil</a>
+            <a th:href="@{/experiencia}">Experiencia</a>
+        </nav>
+    </header>
+    <main>
+        <section class="experiencia">
+            <h1>Experiencia Laboral</h1>
+            <p th:if="${#lists.isEmpty(experiencias)}">Añade tu experiencia laboral</p>
+            <article th:each="exp : ${experiencias}">
+                <h2 th:text="${exp.empresa}">Empresa</h2>
+                <h3 th:text="${exp.puesto}">Puesto</h3>
+                <time th:text="${exp.fechaInicio}">Fecha de Inicio</time>
+                <time th:text="${exp.fechaFin != null ? exp.fechaFin : 'Actualidad'}">Fecha de Fin</time>
+                <p th:text="${exp.descripcion}">Descripción</p>
+            </article>
+            <details>
+                <summary>Añadir Experiencia</summary>
+                <form method="post" th:action="@{/experiencia}">
+                    <label for="empresa">Empresa:</label>
+                    <input type="text" id="empresa" name="empresa" required>
+                    <label for="puesto">Puesto:</label>
+                    <input type="text" id="puesto" name="puesto" required>
+                    <label for="fechaInicio">Fecha de Inicio:</label>
+                    <input type="date" id="fechaInicio" name="fechaInicio" required>
+                    <label for="fechaFin">Fecha de Fin:</label>
+                    <input type="date" id="fechaFin" name="fechaFin">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" name="descripcion" maxlength="500"></textarea>
+                    <button type="submit">Guardar Experiencia</button>
+                </form>
+            </details>
+        </section>
+    </main>
+</body>
+</html>
