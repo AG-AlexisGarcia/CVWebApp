@@ -46,3 +46,8 @@ El proyecto sigue una arquitectura **monolítica por capas** dentro del paquete 
    spring.datasource.url=jdbc:postgresql://localhost:5432/altair_cv
    spring.datasource.username=[TU_USUARIO_POSTGRES]
    spring.datasource.password=[TU_PASSWORD_POSTGRES]
+
+### !!! Credenciales de Inicio de Sesión !!!
+Las credenciales de inicio de sesión son :
+Contraseña: tu_contraseña
+Email: emailprueba@emailprueba.es
