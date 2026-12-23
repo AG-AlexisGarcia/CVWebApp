@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión</title>
+</head>
+<body>
+    <header>
+        <h1>Revisión de Currículum</h1>
+        <nav>   
+            <a th:href="@{/perfil}">Perfil</a>
+            <a th:href="@{/experiencia}">Experiencia</a>
+            <a th:href="@{/formacion}">Formación</a>
+            <a th:href="@{/aptitud}">Aptitudes</a>
+            <a th:href="@{/revision}">Revisión</a>
+        </nav>
+    </header>
+    <main>
+        <section class="perfil">
+            <h2 th:text="${curriculum.perfil.nombre}+ ' '+${curriculum.perfil.apellidos}">Nombre</h2>
+            <p th:text="${curriculum.perfil.sobreMi}" th:if="${!#strings.isEmpty(curriculum.perfil.sobreMi)}">Sobre Mí</p>
+            <h3>Datos Personales</h3>
+            <ul>
+                <li th:text="${curriculum.perfil.email}" th:if="${!#strings.isEmpty(curriculum.perfil.email)}">Email</li>
+                <li th:text="${curriculum.perfil.telefono}" th:if="${!#strings.isEmpty(curriculum.perfil.telefono)}">Teléfono</li>
+                <li th:text="${curriculum.perfil.localidad}" th:if="${!#strings.isEmpty(curriculum.perfil.localidad)}">Localidad</li>
+                <li th:if="${curriculum.perfil.fechaNacimiento != null}"><time th:text="${curriculum.perfil.fechaNacimiento}">Fecha de Nacimiento</time></li>
+                <li th:text="${curriculum.perfil.dni}" th:if="${!#strings.isEmpty(curriculum.perfil.dni)}">DNI</li>
+            </ul>
+            <a th:href="${curriculum.perfil.portfolio}" th:if="${!#strings.isEmpty(curriculum.perfil.portfolio)}">Ver Portfolio</a>
+        </section>
+        <section class="experiencia">
+            <h2>Experiencia Laboral</h2>
+            <ul>
+                <li th:each="exp : ${curriculum.experiencias}">
+                    <h3 th:text="${exp.empresa}">Empresa</h3>
+                    <p th:text="${exp.puesto}">Puesto</p>
+                    <time th:text="${exp.fechaInicio}" th:if="${exp.fechaInicio != null}">Fecha de Inicio</time>
+                    <time th:text="${exp.fechaFin != null ? exp.fechaFin : 'Actualidad'}">Fecha de Fin</time>
+                    <p th:text="${exp.descripcion}">Descripción</p>
+                </li>
+            </ul>
+        </section>
+        <section class="formacion">
+            <h2>Formación</h2>
+            
+                <article th:each="form : ${curriculum.formaciones}">
+                    <h3 th:text="${form.institucion}">Institución</h3>
+                    <p th:text="${form.titulo}">Título</p>
+                    <time th:text="${form.fechaInicio}" th:if="${form.fechaInicio != null}">Fecha de Inicio</time>
+                    <time th:text="${form.fechaFin != null ? form.fechaFin : 'Actualidad'}">Fecha de Fin</time>
+                    <p th:text="${form.descripcion}">Descripción</p>
+                </article>
+            
+        </section>
+        <section class="aptitud">
+            <h2>Aptitudes</h2>
+            <p th:if="${#lists.isEmpty(curriculum.aptitudes)}">No hay aptitudes registradas</p>
+            <ul>
+                <li th:each="apt : ${curriculum.aptitudes}" th:text="${apt.nombre} + ' - ' + ${apt.nivel}">Aptitud</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

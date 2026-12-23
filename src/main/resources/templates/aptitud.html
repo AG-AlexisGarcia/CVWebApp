@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitudes</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a th:href="@{/perfil}">Perfil</a>
+            <a th:href="@{/experiencia}">Experiencia</a>
+            <a th:href="@{/formacion}">Formación</a>
+            <a th:href="@{/aptitud}">Aptitudes</a>
+            <a th:href="@{/revision}">Revisión</a>
+        </nav>
+    </header>
+    <main>
+        <section class="aptitud">
+            <h1>Aptitudes</h1>
+            <p th:if="${#lists.isEmpty(aptitudes)}">Añade tus aptitudes</p>
+            <article th:each="aptitud : ${aptitudes}">
+                <h2 th:text="${aptitud.nombre}">Nombre</h2>
+                <p th:text="${aptitud.nivel}">Nivel</p>
+                <form method="post" th:action="@{/aptitud/eliminar/{id}(id=${aptitud.id})}">
+                    <button type="submit" onclick="return confirm('¿Estás seguro de que quieres eliminar esta aptitud?');">Eliminar</button>
+                </form>
+            </article>
+            <details>
+                <summary>Añadir Aptitud</summary>
+                <form method="post" th:action="@{/aptitud}">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <label for="nivel">Nivel:</label>
+                    <select id="nivel" name="nivel" required>
+                        <option value="Básico">Básico</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado</option>
+                        <option value="Experto">Experto</option>
+                    </select>
+                    <button type="submit">Guardar Aptitud</button>
+                </form>
+            </details>
+        </section>
+    </main>
+</body>
+</html>
+
