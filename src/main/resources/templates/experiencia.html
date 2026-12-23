@@ -11,6 +11,7 @@
         <nav>
             <a th:href="@{/perfil}">Perfil</a>
             <a th:href="@{/experiencia}">Experiencia</a>
+            <a th:href="@{/formacion}">Formación</a>
         </nav>
     </header>
     <main>
@@ -23,6 +24,9 @@
                 <time th:text="${exp.fechaInicio}">Fecha de Inicio</time>
                 <time th:text="${exp.fechaFin != null ? exp.fechaFin : 'Actualidad'}">Fecha de Fin</time>
                 <p th:text="${exp.descripcion}">Descripción</p>
+                <form method="post" th:action="@{/experiencia/eliminar/{id}(id=${exp.id})}" style="display: inline;">
+                    <button type="submit" onclick="return confirm('¿Estás seguro de que quieres eliminar esta experiencia?');">Eliminar</button>
+                </form>
             </article>
             <details>
                 <summary>Añadir Experiencia</summary>

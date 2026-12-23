@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a th:href="@{/perfil}">Perfil</a>
+            <a th:href="@{/experiencia}">Experiencia</a>
+            <a th:href="@{/formacion}">Formación</a>
+        </nav>
+    </header>
+    <main>
+        <section class="formacion">
+            <h1>Formación</h1>
+            <p th:if="${#lists.isEmpty(formaciones)}">Añade tu formación</p>
+            <article th:each="form : ${formaciones}">
+                <h2 th:text="${form.titulo}">Título</h2>
+                <h3 th:text="${form.institucion}">Institución</h3>
+                <time th:text="${form.fechaInicio}">Fecha de Inicio</time>
+                <time th:text="${form.fechaFin != null ? form.fechaFin : 'Actualidad'}">Fecha de Fin</time>
+                <p th:text="${form.descripcion}">Descripción</p>
+                <form method="post" th:action="@{/formacion/eliminar/{id}(id=${form.id})}">
+                    <button type="submit" onclick="return confirm('¿Estás seguro de que quieres eliminar esta formación?');">Eliminar</button>
+                </form>
+            </article>
+            <details>
+                <summary>Añadir Formación</summary>
+                <form method="post" th:action="@{/formacion}">
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" name="titulo" required>
+                    <label for="institucion">Institución:</label>
+                    <input type="text" id="institucion" name="institucion" required>
+                    <label for="fechaInicio">Fecha de Inicio:</label>
+                    <input type="date" id="fechaInicio" name="fechaInicio" required>
+                    <label for="fechaFin">Fecha de Fin:</label>
+                    <input type="date" id="fechaFin" name="fechaFin">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" name="descripcion" maxlength="500"></textarea>
+                    <button type="submit">Guardar Formación</button>
+                </form>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

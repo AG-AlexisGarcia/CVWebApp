@@ -7,6 +7,8 @@ import edu.altair.AppWebCV.entities.Experiencia;
 
 public interface ExperienciaRepository extends JpaRepository<Experiencia, Long>{
 
-   List<Experiencia> findByAlumnoId(Long AlumnoId);
+   List<Experiencia> findByAlumnoId(Long alumnoId);
+
+   void deleteByIdAndAlumnoId(Long id, Long alumnoId);
     
 }

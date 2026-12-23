@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import edu.altair.AppWebCV.dtos.ExperienciaDto;
@@ -45,5 +46,17 @@ public class ExperienciaController {
         
         return "redirect:/experiencia";
     }
+
+    @PostMapping("/experiencia/eliminar/{id}")
+    public String eliminarExperiencia(@PathVariable Long id, HttpSession session) {
+        Alumno alumno = (Alumno) session.getAttribute("alumno");
+        if (alumno == null) {
+            return "redirect:/login";
+        }
+        experienciaService.eliminarExperiencia(id, alumno.getId());
+        return "redirect:/experiencia";
+    }
+
+    
 
 }

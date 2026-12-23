@@ -34,5 +34,10 @@ public class ExperienciaService {
         experienciaRepository.save(experiencia);
     }
 
+    @Transactional
+    public void eliminarExperiencia(Long id, Long alumnoId) {
+        experienciaRepository.deleteByIdAndAlumnoId(id, alumnoId);
+    }
+
 }
 
