@@ -5,10 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Revisión</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
     <header>
-        <h1>Revisión de Currículum</h1>
+        
         <nav>   
             <a th:href="@{/perfil}">Perfil</a>
             <a th:href="@{/experiencia}">Experiencia</a>
@@ -62,6 +63,9 @@
                 <li th:each="apt : ${curriculum.aptitudes}" th:text="${apt.nombre} + ' - ' + ${apt.nivel}">Aptitud</li>
             </ul>
         </section>
+
+        <button class="btn-imprimir" type="button" onclick="window.print()">Imprimir Currículum</button>
+
     </main>
 </body>
 </html>

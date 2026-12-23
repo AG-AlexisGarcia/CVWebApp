@@ -1,0 +1,134 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #daedff ;
+    --papel: #fffcf3 ;
+    --texto: #333333 ;
+    --acento: #0b5ed7 ;
+    --borde: #cccccc ;
+}
+
+body {
+    margin: 0 ;
+    font-family: system-ui, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+main {
+    max-width: 850px;
+    margin: 2rem auto ;
+    padding: 2rem ;
+    background-color: var(--papel);
+    border-radius: 8px ;
+}
+header {
+    background-color: var(--acento);
+    color: var(--papel);
+    padding: 1rem 2rem ;
+}
+
+header h1 {
+    margin: 0 0 0.75rem 0 ;
+    font-size: 1.5rem ;
+}
+
+nav {
+    display: flex ;
+    flex-wrap: wrap ;
+    gap: 1rem ;
+}
+
+nav a {
+    color: var(--papel);
+    text-decoration: none ;
+    font-weight: 600 ;
+}
+
+nav a:hover {
+    text-decoration: underline ;
+}
+
+:focus-visible {
+    outline: 3px solid #f59e0b ;
+    outline-offset: 2px ;
+}
+
+section {
+    margin-bottom: 2rem ;
+}
+
+section h2 {
+    color: var(--acento);
+    border-bottom: 2px solid var(--acento);
+    padding-bottom:  0.25rem ;
+}
+
+article {
+    padding: 0.75rem 0 ;
+    border-bottom: 1px solid var(--borde);
+}
+
+time {
+    font-size: 0.9rem ;
+    color: #555555 ;
+}
+
+label {
+    display: block ;
+    font-weight: 600 ;
+    margin-top: 0.75rem ;
+}
+
+input, textarea, select {
+    display: block ;
+    width: 100% ;
+    padding:  0.5rem ;
+    margin-top: 0.25rem ;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    font: inherit;
+}
+
+button {
+    margin-top: 1rem ;
+    padding: 0.6rem 1.2rem ;
+    background-color: var(--acento);
+    color: var(--papel);
+    border: none ;
+    border-radius: 4px ;
+    font-weight: 600 ;
+    cursor: pointer;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--acento);
+    padding: 0.5rem 0;
+}
+
+@media print {
+    header, .btn-imprimir {
+        display: none ;
+    }
+
+    body {
+        background-color: #ffffff ;
+    }
+
+    main {
+        max-width: 100% ;
+        margin: 0 ;
+        padding:  0 ;
+        background-color: #ffffff ;
+        border-radius: 0 ;
+    }
+
+    section, article, li {
+        break-inside: avoid ;
+    }
+}
